@@ -1,9 +1,39 @@
+import { Link } from "react-router-dom";
+
 function Home() {
   return (
-    <main>
-      <h1>Welcome to My React App</h1>
-      <p>This is my first React + TypeScript project.</p>
-    </main>
+    <section className="content">
+      <p className="eyebrow">MACHINE LEARNING / RESEARCH</p>
+
+      <h1>Explore Machine Learning</h1>
+
+      <p className="description">
+        Understand the mathematics. Implement the algorithms.
+        Run experiments. Analyze results.
+      </p>
+
+      <div className="featured">
+        <div>
+          <span className="tag">CURRENT RESEARCH PROJECT</span>
+
+          <h2>Decision Tree Lab</h2>
+
+          <p>
+            From mathematical foundations to ensemble learning.
+          </p>
+
+          <Link
+            to="/algorithms/decision-tree"
+            className="primary-button"
+            style={{ display: "inline-block", textDecoration: "none" }}
+          >
+            Explore Project →
+          </Link>
+        </div>
+
+        <div className="tree-symbol">⑂</div>
+      </div>
+    </section>
   );
 }
 
