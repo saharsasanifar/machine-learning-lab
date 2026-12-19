@@ -1,4 +1,8 @@
 
+/* ========================================
+   1. GLOBAL STYLES
+======================================== */
+
 * {
   box-sizing: border-box;
 }
@@ -18,6 +22,15 @@ button {
   display: flex;
   min-height: 100vh;
 }
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ========================================
+   2. SIDEBAR
+======================================== */
 
 .sidebar {
   width: 255px;
@@ -96,10 +109,9 @@ nav {
   margin-bottom: 6px;
 }
 
-.main {
-  flex: 1;
-  min-width: 0;
-}
+/* ========================================
+   3. TOPBAR
+======================================== */
 
 .topbar {
   height: 65px;
@@ -116,28 +128,38 @@ nav {
   color: #86efac;
 }
 
+/* ========================================
+   4. MAIN CONTENT
+======================================== */
+
 .content {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 65px 45px;
+  padding: 45px 55px;
 }
 
 .eyebrow {
   color: #a78bfa;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
 h1 {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(36px, 3.5vw, 48px);
   margin: 18px 0;
 }
 
 .description {
-  color: #9ca3af;
-  line-height: 1.8;
-  font-size: 14px;
+  color: #b8c1d0;
+  line-height: 1.9;
+  font-size: 17px;
+  max-width: 900px;
 }
+
+/* ========================================
+   5. FEATURED SECTION
+======================================== */
 
 .featured {
   margin-top: 45px;
@@ -164,7 +186,7 @@ h1 {
 .featured p {
   color: #b5b5c4;
   max-width: 520px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -188,57 +210,203 @@ h1 {
   opacity: 0.8;
 }
 
+/* ========================================
+   6. PROJECT MODULES
+======================================== */
+
 .section-title {
-  font-size: 19px;
-  margin: 50px 0 22px;
+  font-size: 25px;
+  margin: 55px 0 28px;
 }
 
 .module-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .module-card {
-  padding: 23px;
+  padding: 30px;
   border: 1px solid #2b3240;
   background: #141a25;
-  border-radius: 9px;
+  border-radius: 12px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.module-card:hover {
+  border-color: #7564b5;
+  transform: translateY(-3px);
 }
 
 .module-card span {
   color: #a78bfa;
   font-size: 12px;
+  letter-spacing: 1px;
 }
 
 .module-card h3 {
-  font-size: 15px;
-  margin-top: 16px;
+  font-size: 19px;
+  margin: 16px 0 12px;
 }
 
 .module-card p {
-  color: #929aaa;
-  font-size: 12px;
-  line-height: 1.7;
+  color: #b8c1d0;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-@media (max-width: 750px) {
-  .sidebar {
-    width: 190px;
-  }
-
-  .content {
-    padding: 35px 20px;
-  }
-
-  .topbar {
-    padding: 0 20px;
-  }
-
-  .module-grid {
-    grid-template-columns: 1fr;
-  }
+.module-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #c4b5fd;
+  font-size: 14px;
+  text-decoration: none;
 }
+
+.module-card a:hover {
+  color: #ddd6fe;
+}
+
+/* ========================================
+   7. DECISION TREE INTRODUCTION
+======================================== */
+
+.theory-section {
+  margin: 48px 0 56px;
+  max-width: none;
+  line-height: 1.9;
+}
+
+.theory-section > h2 {
+  font-size: 30px;
+  margin: 10px 0 24px;
+  color: #f3f4f6;
+}
+
+.theory-section > p:not(.eyebrow) {
+  color: #b8c1d0;
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.theory-section strong {
+  color: #c4b5fd;
+}
+
+/* ========================================
+   8. INTRODUCTION LAYOUT
+======================================== */
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+  margin: 30px 0 45px;
+}
+
+.intro-copy {
+  min-width: 0;
+}
+
+.intro-copy > p {
+  color: #c0c8d5;
+  font-size: 18px;
+  line-height: 2;
+  margin-bottom: 24px;
+}
+
+.intro-copy strong {
+  color: #c4b5fd;
+}
+
+/* ========================================
+   9. TREE COMPONENTS
+======================================== */
+
+.intro-copy .tree-components {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.tree-components {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.tree-component {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px;
+  background: #111620;
+  border: 1px solid #252d3b;
+  border-radius: 12px;
+}
+
+.component-number {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 700;
+  background: #28213e;
+  padding: 6px 9px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.tree-component h3 {
+  color: #e5e7eb;
+  font-size: 18px;
+  margin: 2px 0 10px;
+}
+
+.tree-component p {
+  color: #b8c1d0;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ========================================
+   10. DECISION TREE IMAGE
+======================================== */
+
+.intro-figure {
+  margin: 0;
+  padding: 18px;
+  background: #111620;
+  border: 1px solid #30394a;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  min-width: 0;
+}
+
+.intro-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.intro-figure figcaption {
+  color: #8994a5;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* ========================================
+   11. IMPURITY CALCULATOR
+======================================== */
 
 .calculator {
   width: 100%;
@@ -254,7 +422,7 @@ h1 {
 
 .calc-heading p {
   color: #9ca3af;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .node-grid,
@@ -276,7 +444,7 @@ h1 {
 
 .node-card h3,
 .formula-card h3 {
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 0;
   margin-bottom: 22px;
 }
@@ -286,7 +454,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   color: #aeb6c5;
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 15px;
   gap: 12px;
 }
@@ -303,7 +471,7 @@ h1 {
 .result-card span {
   display: block;
   color: #9ca3af;
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 12px;
 }
 
@@ -318,14 +486,68 @@ h1 {
 
 .formula-card p {
   color: #aeb6c5;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-@media (max-width: 650px) {
-  .node-grid,
-  .result-grid {
+/* ========================================
+   12. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+  .content {
+    padding: 35px 30px;
+  }
+
+  .intro-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-figure {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .module-grid {
     grid-template-columns: 1fr;
   }
 }
 
+@media (max-width: 650px) {
+  .content {
+    padding: 28px 20px;
+  }
+
+  .node-grid,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tree-components {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-copy > p {
+    font-size: 16px;
+  }
+
+  .theory-section > h2 {
+    font-size: 25px;
+  }
+
+  .featured {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
