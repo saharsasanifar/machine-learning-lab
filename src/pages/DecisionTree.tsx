@@ -899,16 +899,24 @@ function DecisionTree() {
           <span>03 / EXPERIMENTS</span>
           <h3>Experiments</h3>
           <p>
-            Explore model behavior through datasets and experiments.
+            Explore model behavior through datasets, visualizations,
+            and practical experiments.
           </p>
+          <Link to="/experiments/decision-tree">
+            Explore Experiments →
+          </Link>
         </div>
 
         <div className="module-card">
           <span>04 / IMPLEMENTATION</span>
-          <h3>Implementations</h3>
+          <h3>Implementation</h3>
           <p>
-            Build decision tree models and study their implementation.
+            Build Decision Tree models from scratch and explore
+            practical implementations using machine learning libraries.
           </p>
+          <Link to="/implementation/decision-tree">
+            Explore Implementation →
+          </Link>
         </div>
       </div>
     </section>

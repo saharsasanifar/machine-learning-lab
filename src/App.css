@@ -2272,3 +2272,229 @@ h1 {
     font-size: 17px;
   }
 }
+/* Workspace Navigation */
+
+.workspace-nav {
+  flex: none;
+  min-height: auto;
+  overflow: visible;
+}
+
+.nav-category {
+  margin-top: 12px;
+}
+
+.nav-category > .nav-parent-row {
+  border-radius: 8px;
+}
+
+.category-toggle {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #a78bfa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.category-toggle:hover {
+  background: #141a25;
+  border-radius: 8px;
+}
+
+.category-children {
+  margin-left: 10px;
+  padding-left: 8px;
+  border-left: 1px solid #252a38;
+}
+
+.category-children .submenu {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 1px solid #34304a;
+}
+
+.nav-parent-row {
+  display: flex;
+  align-items: center;
+}
+
+.nav-parent-row > .nav-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-nav .nav-item {
+  font-size: 14px;
+}
+
+.workspace-nav .submenu .nav-item {
+  font-size: 13px;
+}
+.algorithm-placeholder {
+  padding: 32px;
+  border: 1px solid #252a38;
+  border-radius: 16px;
+  background: #111620;
+  color: #e5e7eb;
+}
+
+.algorithm-category {
+  color: #a78bfa;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.algorithm-placeholder h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.algorithm-description {
+  color: #a1a1aa;
+  font-size: 16px;
+}
+
+.development-status {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #241e38;
+  color: #a78bfa;
+  font-size: 13px;
+}
+.workspace-page {
+  padding: 32px;
+  color: #e5e7eb;
+}
+
+.workspace-header {
+  margin-bottom: 32px;
+}
+
+.workspace-label {
+  color: #a78bfa;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.workspace-header h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.workspace-header p,
+.workspace-card p {
+  color: #b0b7c5;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.workspace-card {
+  display: block;
+  padding: 24px;
+  background: #141a25;
+  border: 1px solid #292f40;
+  border-radius: 14px;
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+a.workspace-card:hover {
+  border-color: #a78bfa;
+  transform: translateY(-3px);
+}
+
+.workspace-card h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.workspace-card span {
+  display: inline-block;
+  margin-top: 12px;
+  color: #a78bfa;
+  font-weight: 500;
+}
+
+/* ========================================
+   INDEPENDENT SCROLLING LAYOUT
+======================================== */
+
+/* Prevent the whole document from scrolling */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Main application fills the viewport */
+.app {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+/* Sidebar stays in place */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  min-height: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Only navigation items scroll inside sidebar */
+.workspace-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Sidebar scrollbar */
+.workspace-nav::-webkit-scrollbar,
+.main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.workspace-nav::-webkit-scrollbar-thumb,
+.main::-webkit-scrollbar-thumb {
+  background: #343b4b;
+  border-radius: 10px;
+}
+
+/* Main content has its own independent scroll */
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}

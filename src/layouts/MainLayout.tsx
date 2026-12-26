@@ -1,36 +1,134 @@
 
 import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import {
+  NavLink,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
+
+import { navigation } from "../config/navigation";
+import type { NavItem } from "../config/navigation";
 
 function MainLayout() {
   const location = useLocation();
 
-  const isDecisionTreePage =
-    location.pathname.startsWith("/algorithms/decision-tree");
-
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  const [isDecisionTreeOpen, setIsDecisionTreeOpen] = useState(
-    isDecisionTreePage
-  );
+  const [openMenus, setOpenMenus] = useState<
+    Record<string, boolean>
+  >({
+    "Supervised Learning": true,
+    "Decision Tree":
+      location.pathname.startsWith(
+        "/algorithms/decision-tree"
+      ),
+    "Random Forest":
+      location.pathname.startsWith(
+        "/algorithms/random-forest"
+      ),
+  });
 
-  const pageTitles: Record<string, string> = {
-    "/": "Overview",
-    "/algorithms/decision-tree": "Decision Tree",
-    "/algorithms/decision-tree/foundations":
-      "Mathematical Foundations",
-    "/algorithms/decision-tree/algorithms":
-      "Decision Tree Algorithms",
-    "/algorithms/decision-tree/implementations":
-      "Implementations",
-    "/algorithms/decision-tree/experiments":
-      "Experiments",
-  };
+  function toggleMenu(label: string) {
+    setOpenMenus((previous) => ({
+      ...previous,
+      [label]: !previous[label],
+    }));
+  }
 
-  const currentTitle = pageTitles[location.pathname] ?? "ML Lab";
+  function findCurrentPage(items: NavItem[]): string {
+    for (const item of items) {
+      if (item.path === location.pathname) {
+        return item.label;
+      }
+
+      if (item.children) {
+        const result = findCurrentPage(item.children);
+
+        if (result) return result;
+      }
+    }
+
+    return "";
+  }
+
+  const currentTitle =
+    location.pathname === "/"
+      ? "Overview"
+      : findCurrentPage(navigation) || "ML Lab";
+
+  function renderMenuItem(item: NavItem, depth = 0) {
+    const hasChildren = Boolean(item.children?.length);
+    const isOpen = Boolean(openMenus[item.label]);
+
+    return (
+      <div
+        key={item.label}
+        className={
+          depth === 0 ? "nav-category" : "nav-parent"
+        }
+      >
+        <div className="nav-parent-row">
+          {item.path ? (
+            <NavLink
+              to={item.path}
+              end
+              className={({ isActive }) =>
+                isActive
+                  ? "nav-item active"
+                  : "nav-item"
+              }
+            >
+              {item.label}
+            </NavLink>
+          ) : (
+            <button
+              type="button"
+              className="category-toggle"
+              onClick={() => toggleMenu(item.label)}
+              aria-expanded={isOpen}
+            >
+              {item.label}
+            </button>
+          )}
+
+          {hasChildren && (
+            <button
+              type="button"
+              className={`dropdown-arrow ${
+                isOpen ? "open" : ""
+              }`}
+              onClick={() => toggleMenu(item.label)}
+              aria-label={`Toggle ${item.label} submenu`}
+              aria-expanded={isOpen}
+            >
+              <span className="chevron-icon"></span>
+            </button>
+          )}
+        </div>
+
+        {hasChildren && isOpen && (
+          <div
+            className={
+              depth === 0
+                ? "category-children"
+                : "submenu"
+            }
+          >
+            {item.children?.map((child) =>
+              renderMenuItem(child, depth + 1)
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
-    <div className={`app ${isSidebarOpen ? "" : "sidebar-collapsed"}`}>
+    <div
+      className={`app ${
+        isSidebarOpen ? "" : "sidebar-collapsed"
+      }`}
+    >
       <aside className="sidebar">
         <button
           type="button"
@@ -44,6 +142,7 @@ function MainLayout() {
 
         <div className="brand">
           <span className="brand-icon">◈</span>
+
           <div>
             <h2>ML LAB</h2>
             <small>Research Workspace</small>
@@ -52,91 +151,23 @@ function MainLayout() {
 
         <p className="nav-label">WORKSPACE</p>
 
-        <nav>
+        <nav className="workspace-nav">
           <NavLink
             to="/"
-            className={({ isActive }) =>
-              isActive ? "nav-item active" : "nav-item"
-            }
             end
+            className={({ isActive }) =>
+              isActive
+                ? "nav-item active"
+                : "nav-item"
+            }
           >
             Overview
           </NavLink>
 
-          <div className="nav-parent">
-            <div className="nav-parent-row">
-              <NavLink
-                to="/algorithms/decision-tree"
-                end
-                className={({ isActive }) =>
-                  isActive ? "nav-item active" : "nav-item"
-                }
-              >
-                Decision Tree
-              </NavLink>
-
-              <button
-                type="button"
-                className={`dropdown-arrow ${
-                  isDecisionTreeOpen ? "open" : ""
-                }`}
-                onClick={() =>
-                  setIsDecisionTreeOpen((previous) => !previous)
-                }
-                aria-label="Toggle Decision Tree submenu"
-                aria-expanded={isDecisionTreeOpen}
-              >
-                <span className="chevron-icon"></span>
-              </button>
-            </div>
-
-            {isDecisionTreeOpen && (
-              <div className="submenu">
-                <NavLink
-                  to="/algorithms/decision-tree/foundations"
-                  className={({ isActive }) =>
-                    isActive ? "nav-item active" : "nav-item"
-                  }
-                >
-                  Mathematical Foundations
-                </NavLink>
-
-                <NavLink
-                  to="/algorithms/decision-tree/algorithms"
-                  className={({ isActive }) =>
-                    isActive ? "nav-item active" : "nav-item"
-                  }
-                >
-                  Decision Tree Algorithms
-                </NavLink>
-
-                <NavLink
-                  to="/algorithms/decision-tree/implementations"
-                  className={({ isActive }) =>
-                    isActive ? "nav-item active" : "nav-item"
-                  }
-                >
-                  Implementations
-                </NavLink>
-
-                <NavLink
-                  to="/algorithms/decision-tree/experiments"
-                  className={({ isActive }) =>
-                    isActive ? "nav-item active" : "nav-item"
-                  }
-                >
-                  Experiments
-                </NavLink>
-              </div>
-            )}
-          </div>
+          {navigation.map((item) =>
+            renderMenuItem(item)
+          )}
         </nav>
-
-        <div className="sidebar-bottom">
-          <p>ACTIVE PROJECT</p>
-          <strong>Decision Tree Lab</strong>
-          <small>Machine Learning Research</small>
-        </div>
       </aside>
 
       {!isSidebarOpen && (
@@ -153,8 +184,13 @@ function MainLayout() {
 
       <main className="main">
         <header className="topbar">
-          <span>Machine Learning Lab / {currentTitle}</span>
-          <span className="status">● Research Mode</span>
+          <span>
+            Machine Learning Lab / {currentTitle}
+          </span>
+
+          <span className="status">
+            ● Research Mode
+          </span>
         </header>
 
         <Outlet />
